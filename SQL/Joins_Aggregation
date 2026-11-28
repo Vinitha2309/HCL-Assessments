@@ -1,0 +1,110 @@
+
+-- Q36. INNER JOIN
+-- Display employee name and department name.
+
+SELECT employees.employee_name, departments.department_name
+FROM employees
+INNER JOIN departments
+ON employees.department_id = departments.department_id;
+------------------------------------------------------------------------------------------
+
+-- Q37. LEFT JOIN
+-- Display every customer and their order ID.
+
+SELECT customers.customer_name, orders.order_id
+FROM customers
+LEFT JOIN orders
+ON customers.customer_id = orders.customer_id;
+--------------------------------------------------------------------------------------------
+
+-- Q38. GROUP BY and COUNT
+-- Find the number of employees in each department.
+
+SELECT department, COUNT(employee_id) AS employee_count
+FROM employees
+GROUP BY department;
+---------------------------------------------------------------------------------------------
+
+-- Q39. GROUP BY, COUNT and HAVING
+-- Display departments having more than two employees.
+
+SELECT department, COUNT(employee_id) AS employee_count
+FROM employees
+GROUP BY department
+HAVING employee_count > 2;
+-----------------------------------------------------------------------------------------------
+
+-- Q40. GROUP BY and SUM
+-- Calculate total sales amount for each product with two decimal places.
+
+SELECT product_name, ROUND(SUM(amount), 2) AS total_sales_amount
+FROM sales
+GROUP BY product_name;
+-------------------------------------------------------------------------------------------------
+
+-- Q41. GROUP BY, AVG and HAVING
+-- Display departments whose average salary is greater than 60000.
+
+SELECT department, ROUND(AVG(salary), 2) AS average_salary
+FROM employees
+GROUP BY department
+HAVING average_salary > 60000.00;
+--------------------------------------------------------------------------------------------------
+
+-- Q42. RIGHT JOIN
+-- Display every department and its employees.
+
+SELECT employees.employee_name, departments.department_name
+FROM employees
+RIGHT JOIN departments
+ON employees.department_id = departments.department_id;
+------------------------------------------------------------------------------------------------------
+
+-- Q43. LEFT JOIN, COUNT and SUM
+-- Display every customer's order count and total spending.
+
+SELECT customers.customer_name,
+       COUNT(orders.order_id) AS order_count,
+       COALESCE(ROUND(SUM(orders.amount), 2), 0.00) AS total_spending
+FROM customers
+LEFT JOIN orders
+ON customers.customer_id = orders.customer_id
+GROUP BY customers.customer_id, customers.customer_name;
+----------------------------------------------------------------------------------------------------------
+
+-- Q44. INNER JOIN, GROUP BY, SUM and HAVING
+-- Display departments whose total sales exceed 50000.
+
+SELECT departments.department_name,
+       ROUND(SUM(sales.amount), 2) AS total_sales_amount
+FROM employees
+INNER JOIN departments
+ON employees.department_id = departments.department_id
+INNER JOIN sales
+ON employees.employee_id = sales.employee_id
+GROUP BY departments.department_id, departments.department_name
+HAVING SUM(sales.amount) > 50000;
+---------------------------------------------------------------------------------------------------------
+
+-- Q45. FULL JOIN Equivalent in MySQL
+-- Display all customers and all orders, including unmatched records.
+-- MySQL does not directly support FULL OUTER JOIN.
+-- Use LEFT JOIN and RIGHT JOIN with UNION.
+
+SELECT customers.customer_id,
+       customers.customer_name,
+       orders.order_id,
+       orders.amount
+FROM customers
+LEFT JOIN orders
+ON customers.customer_id = orders.customer_id
+
+UNION
+
+SELECT customers.customer_id,
+       customers.customer_name,
+       orders.order_id,
+       orders.amount
+FROM customers
+RIGHT JOIN orders
+ON customers.customer_id = orders.customer_id;
