@@ -1,0 +1,97 @@
+
+-- Q26. Correct Patient Contact Number
+-- Update the contact number of patient 1003 to 9876543212.
+
+UPDATE patients
+SET contact_number="9876543212"
+WHERE patient_id=1003;
+------------------------------------------------------------------------------------
+
+-- Q27. Update Employee Department
+-- Change the department from Support to Customer Success
+-- for all employees currently working in Support.
+
+UPDATE employees
+SET department="Customer Success"
+WHERE department="Support";
+----------------------------------------------------------------------------------------
+
+-- Q28. Increase Product Price
+-- Increase the price by 8% for all products
+-- belonging to the Laptop category.
+
+UPDATE products
+SET price=price+(8/100 * price)
+WHERE category="Laptop";
+-----------------------------------------------------------------------------------------
+
+-- Q29. Update Delivery Charges
+-- Set delivery_charge to 75.00 for orders
+-- whose total_amount is between 1000.00 and 5000.00.
+
+UPDATE orders
+SET delivery_charge=75.00
+WHERE total_amount BETWEEN 1000.00 AND 5000.00;
+---------------------------------------------------------------------------------------------
+
+-- Q30. Upgrade Customer Membership
+-- Upgrade customers to Gold membership and set their
+-- discount to 15.00 if total_spent is at least 75000.00.
+
+UPDATE customers
+SET membership="Gold", discount=15.00
+WHERE total_spent>=75000.00;
+-----------------------------------------------------------------------------------------------
+
+-- Q31. Update Library Book Availability
+-- Set available_copies to 5 for books belonging
+-- to Programming or Database categories.
+
+UPDATE books
+SET available_copies=5
+WHERE category="Programming" OR category="Database";
+----------------------------------------------------------------------------------------------
+
+-- Q32. Update Employee Bonus
+-- Calculate and update the bonus as 10% of salary
+-- for employees with 3 to 6 years of experience.
+
+UPDATE employees
+SET bonus=(10/100)*salary
+WHERE experience_years BETWEEN 3 AND 6;
+-----------------------------------------------------------------------------------------------
+
+-- Q33. Update Flight Status
+-- Change the status to Delayed for flights originating
+-- from Chennai or Coimbatore whose current status is Scheduled.
+
+UPDATE flights
+SET status="Delayed"
+WHERE (source_city="Chennai" OR source_city="Coimbatore")
+AND status="Scheduled";
+-------------------------------------------------------------------------------------------------
+
+-- Q34. Update Employee Designation and Salary
+-- Promote employees with at least 5 years of experience
+-- and current designation Software Engineer.
+-- Change designation and increase salary by 12%.
+
+UPDATE employees
+SET designation="Senior Software Engineer",
+    salary=salary+(salary*12/100)
+WHERE designation="Software Engineer"
+AND experience_years>=5;
+---------------------------------------------------------------------------------------------------
+
+-- Q35. Update Product Stock and Status
+-- Increase stock_quantity by 20 and change status to In Stock
+-- for Electronics or Accessories products with stock below 10.
+
+UPDATE inventory
+SET stock_quantity=stock_quantity+20,
+    status="In Stock"
+WHERE (category="Electronics" OR category="Accessories")
+AND stock_quantity<10;
+
+
+
