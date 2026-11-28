@@ -1,0 +1,39 @@
+
+-- Question 11: Insert Course Records
+
+insert into courses values(101,"Python Programming",6,25000.00);
+insert into courses values(102,"Data Science",8,35000.00);
+insert into courses values(103,"Machine Learning",10,45000.00);
+---------------------------------------------------------------------------------------------------------------
+
+-- Question 12: Insert Patient Records
+
+insert into patients values(201,"Arun Kumar",35,"Male","Chennai");
+insert into patients values(202,"Priya Sharma",29,"Female","Coimbatore");
+insert into patients values(203,"Karthik Rak",42,"Male","Madurai");
+----------------------------------------------------------------------------------------------------------------
+
+-- Question 13: Insert Employee Records
+
+insert into employees values(301,"Meena Krishnan","HR",42000.00);
+insert into employees values(302,"Rahul Kumar","IT",58000.00);
+insert into employees values(303,"Divya Raj","Finance",51000.00);
+---------------------------------------------------------------------------------------------------------------
+
+-- Question 14: Insert Bank Account Records
+
+insert into bank_accounts values (401,"Suresh Kumar","ACC10001",25000.00);
+insert into bank_accounts values (402,"Anitha Devi","ACC10002",45000.00);
+insert into bank_accounts values (403,"Mohan Raj","ACC10003",18000.00);
+----------------------------------------------------------------------------------------------------------------
+
+-- Question 15: Insert Student, Course and Enrollment Records
+
+insert into students values(501,"Arun Prakash","arun@example.com",20);
+insert into students values(502,"Kavya Devi","kavya@example.com",19);
+insert into students values(503,"Rohit Kumar","rohit@example.com",21);
+insert into courses values(601,"Python Programming",6);
+insert into courses values(602,"Data Science",8);
+insert into enrollments values(701,501,601);
+insert into enrollments values(702,502,601);
+insert into enrollments values(703,503,602);
