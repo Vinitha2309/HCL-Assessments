@@ -1,0 +1,95 @@
+
+-- Q16. Find Active Employees
+-- Display employee_id, employee_name, department
+-- of employees whose status is Active.
+
+select employee_id,employee_name,department
+from employees
+where status="Active";
+-----------------------------------------------------------------------------------------
+
+-- Q17. Find Employees from Selected Departments
+-- Display employees belonging to IT or Finance.
+
+select employee_name,department,salary
+from employees
+where department="IT" or department="Finance";
+-------------------------------------------------------------------------------------------------
+
+-- Q18. Find Products Within a Price Range
+-- Display products priced between 1000 and 5000.
+
+select product_name,price
+from products
+where price between 1000.00 and 5000.00;
+------------------------------------------------------------------------------------------------
+
+-- Q19. Find Customers by Name Pattern
+-- Display customers whose names start with A.
+
+select customer_id,customer_name
+from customers
+where customer_name like 'A%';
+----------------------------------------------------------------------------------------------------
+
+-- Q20. Find Employees Within Salary Range and Department
+-- Find IT or Finance employees earning between 50000 and 80000.
+
+select employee_name,department,salary
+from employees
+where (department="IT" or department="Finance")
+and salary between 50000.00 and 80000.00;
+------------------------------------------------------------------------------------------------------
+
+-- Q21. Find Products by Category and Name Pattern
+-- Find Laptop or Mobile products whose names contain Pro.
+
+select product_name,category,price
+from products
+where (category="Laptop" or category="Mobile")
+and product_name like "%pro%";
+--------------------------------------------------------------------------------------------------------
+
+-- Q22. Find Orders Within Amount Range
+-- Find orders placed in 2025 with amounts between 2000 and 10000.
+
+select order_id,customer_name,total_amount
+from orders
+where order_year=2025
+and total_amount between 2000 and 10000;
+----------------------------------------------------------------------------------------------------------
+
+-- Q23. Find Customers by City and Name Pattern
+-- Find customers from Chennai or Coimbatore
+-- whose names end with a.
+
+select customer_id,customer_name,city
+from customers
+where (city="Chennai" or city="Coimbatore")
+and customer_name like '%a';
+---------------------------------------------------------------------------------------------------------------
+
+-- Q24. Find Employees Using Multiple Conditions
+-- Find employees from IT, Data Science, or Engineering
+-- with 3 to 8 years of experience and names containing a.
+
+select employee_name,department,experience_years,salary
+from employees
+where (department="IT" or department="Data Science" or department="Engineering")
+and experience_years between 3 and 8
+and employee_name like '%a%';
+-------------------------------------------------------------------------------------------------------------------
+
+-- Q25. Find Suitable Products for a Promotion
+-- Find products from Electronics, Accessories, or Computer
+-- priced between 2000 and 50000
+-- with names starting with Smart or Pro.
+
+select product_id,product_name,category,price
+from products
+where (category="Electronics" or category="Accessories" or category="Computer")
+and price between 2000.00 and 50000.00
+and (product_name like 'Smart%' or product_name like 'Pro%');
+
+
+
