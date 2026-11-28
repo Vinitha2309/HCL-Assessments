@@ -1,0 +1,138 @@
+
+-- Q1. Starting Version Control for a Billing Project
+
+--Question: Meera has a project folder named `billing-app` containing `billing.c`, `utils.c` and `README.md`. Initialize Git with `main` as the first branch and display the repository status.
+
+Answer:
+
+git init -b main
+git status
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+--Q2. Configuring Identity and Making the First Commit
+
+--Question: Arjun wants to configure his Git username as `Arjun Kumar` and email as `arjun@example.com`. He needs to stage `index.html` and `style.css` and create the first commit with the message `Add initial landing page`.
+
+Answer:
+
+git config --global user.name "Arjun Kumar"
+git config --global user.email "arjun@example.com"
+
+git add index.html style.css
+git commit -m "Add initial landing page"
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+-- Q3. Committing Only the Finished Work
+
+--Question: Divya has modified `attendance.py`, created `report.py` and modified `notes.txt`. She wants to commit only `attendance.py` and `report.py`.
+
+Answer:
+
+git add attendance.py report.py
+git commit -m "Add attendance report"
+git status
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+-- Q4. Joining a Team by Cloning the Repository
+
+--Question:  Priya wants to clone the repository `https://github.com/techsoft/inventory-system.git` into a local folder named `inventory` and display its commit history.
+
+Answer:
+
+git clone https://github.com/techsoft/inventory-system.git inventory
+cd inventory
+git log --oneline
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+ Q5. Publishing a Local Project to GitHub
+
+Question: Karthik has a local repository named `library-app` with three commits. He wants to connect it to the GitHub repository `git@github.com:karthik/library-app.git`, push the main branch and set upstream tracking.
+
+Answer:
+
+git remote add origin git@github.com:karthik/library-app.git
+git push -u origin main
+git remote -v
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Q6. Push Rejected – Syncing with Teammates
+
+Question: Sneha's push is rejected because her teammate has already pushed new commits to `origin/main`. She wants to fetch the changes, review them, merge them and push the combined result.
+
+--Answer:
+
+git fetch origin
+git log main..origin/main --oneline
+git merge origin/main
+git push origin main
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+--Q7. Keeping Passwords and Build Files Out of Git
+
+Question: A team wants Git to ignore `config.env`, `build/`, `debug.log` and `error.log`, but track `main.c`, `utils.c` and `audit.log`. Create the `.gitignore` file and commit the required files.
+
+Answer:
+
+**.gitignore**
+```gitignore
+config.env
+build/
+debug.log
+error.log
+```
+
+**Git Commands**
+```bash
+git status
+git add main.c utils.c audit.log .gitignore
+git commit -m "Add source files and gitignore"
+```
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+--Q8. A Password Was Already Committed
+
+--Question: Rahul has already committed and pushed `config.env`. He added it to `.gitignore`, but Git still tracks it. Stop tracking the file without deleting its local copy, commit the change and push it.
+
+Answer:
+```bash
+git rm --cached config.env
+git commit -m "Stop tracking config.env"
+git push origin main
+```
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+-- Q9. Moving from HTTPS to SSH
+
+--Question: Rahul wants to configure SSH authentication for his GitHub payroll repository. Generate an ed25519 key, start the SSH agent, add the key, display the public key, test the connection and change the remote URL.
+
+Answer:
+```bash
+ssh-keygen -t ed25519 -C "rahul@example.com"
+
+eval "$(ssh-agent -s)"
+
+ssh-add ~/.ssh/id_ed25519
+
+cat ~/.ssh/id_ed25519.pub
+
+ssh -T git@github.com
+
+git remote set-url origin git@github.com:rahul/payroll.git
+
+git remote -v
+```
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+--Q10. Fixing the Last Commit Before Pushing
+
+Question: Sneha created a commit with the message `Add loginn page` but forgot to include `login.css`. The commit has not been pushed. Add the missing file and correct the commit message without creating a new commit.
+
+Answer:
+```bash
+git add login.css
+git commit --amend -m "Add login page"
+git log --oneline
+```
+
+
+
